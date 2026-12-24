@@ -61,10 +61,8 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .kick { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--mar); font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .kick::before { content: ''; flex: none; width: 36px; height: 7px; background: var(--arcilla); }
 .hero__pic { border-bottom-left-radius: clamp(64px, 9vw, 128px); }
-.hero__pic > img:first-child { height: min(660px, calc(100vh - 150px)); min-height: 440px; object-fit: cover; object-position: 60% 100%; }
+.hero__pic img { height: min(660px, calc(100vh - 150px)); min-height: 440px; object-fit: cover; object-position: 50% 60%; }
 .hero__pic::after { width: 82px; height: 48px; border-width: 8px 0 0 8px; }
-.hero__pic .hero__van { position: absolute; width: 58%; left: 15%; bottom: 9%; animation: llega 1.5s cubic-bezier(.16, .84, .3, 1) both; }
-@keyframes llega { from { transform: translateX(-130%); } }
 
 .serv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 48px); margin-top: clamp(40px, 5vw, 64px); }
 .serv svg { width: 56px; height: 56px; margin-bottom: 22px; fill: none; stroke: var(--azul); stroke-width: 3; stroke-miterlimit: 10; }
@@ -76,12 +74,15 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .dest .dur { margin-top: 4px; color: var(--mar); font-weight: 600; }
 
 .flota { background: var(--arena); }
-.unid { display: grid; grid-template-columns: 470fr 580fr 720fr; align-items: end; gap: clamp(24px, 4vw, 60px); margin-top: clamp(40px, 5vw, 64px); }
-.unid img { width: 100%; }
-.unid figcaption { margin-top: 24px; }
+.unid, .dentro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 2.6vw, 36px); margin-top: clamp(40px, 5vw, 64px); }
+.dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(40px, 4.4vw, 56px); }
+.flota .win::after { border-color: var(--arena); }
+.unid figcaption { margin-top: 22px; }
+.dentro figcaption { margin-top: 16px; color: var(--roca); }
 .unid figcaption p { color: var(--roca); font-size: 18px; }
-.unid b { color: var(--azul); font-weight: 700; }
-.nota { margin-top: 44px; color: var(--roca); }
+.unid b, .grande b { color: var(--azul); font-weight: 700; }
+.grande { margin-top: 44px; font-size: 20px; }
+.nota { margin-top: 10px; color: var(--roca); }
 
 .agen { background: var(--azul) url(t-ruta.svg) no-repeat left -40px bottom -2px / auto 62%; color: #fff; }
 .agen__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 96px); padding-block: clamp(72px, 9vw, 128px); min-height: 700px; }
@@ -139,10 +140,8 @@ textarea { resize: vertical; }
   .hero, .agen__in, .cot__in { grid-template-columns: minmax(0, 1fr); }
   .hero__pic { order: -1; }
   .hero__pic::after { width: 51px; height: 30px; border-width: 5px 0 0 5px; }
-  .hero__pic > img:first-child { height: auto; min-height: 0; aspect-ratio: 5 / 4; }
-  .unid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .unid figure:nth-child(1) img { width: 65%; }
-  .unid figure:nth-child(2) img { width: 80%; }
+  .hero__pic img { height: auto; min-height: 0; aspect-ratio: 5 / 4; }
+  .unid, .dentro { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .agen { background-size: auto 250px; background-position: left -20px bottom -1px; }
   .agen__in { padding-bottom: 300px; }
   .pasos { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
@@ -164,5 +163,4 @@ textarea { resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
-  .hero__pic .hero__van { animation: none; }
 }
