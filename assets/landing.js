@@ -9,16 +9,32 @@
     ? { hola: 'Hello Transitur, I would like a quote.\n(Solicitud de cotización)', nombre: 'Name and agency / Nombre y agencia', pais: 'Country / País', servicio: 'Service / Servicio', fecha: 'Start date / Fecha de inicio', pax: 'Passengers / Pasajeros', programa: 'Program / Programa' }
     : { hola: 'Hola, Transitur. Quiero una cotización.', nombre: 'Nombre y agencia', pais: 'País', servicio: 'Servicio', fecha: 'Fecha de inicio', pax: 'Pasajeros', programa: 'Programa' };
 
+  // El menú va en negativo sobre la portada y pasa a blanco al bajar
+  const top = document.querySelector('.top');
+  const fijar = () => top.classList.toggle('fija', window.scrollY > 40);
+  document.documentElement.classList.add('js');
+  addEventListener('scroll', fijar, { passive: true });
+  fijar();
+
+  // En el celular, cotizar y WhatsApp quedan a mano; se esconden donde ya hay un botón para eso
+  const barra = document.querySelector('.barra');
+  const estorba = [document.querySelector('.hero'), document.querySelector('.dest'), document.querySelector('.grupo'), document.querySelector('.cot'), document.querySelector('.pie')];
+  const asomar = () => barra.classList.toggle('sale', !estorba.some((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > innerHeight * 0.35; }));
+  addEventListener('scroll', asomar, { passive: true });
+
   // Hora de Lima
   const reloj = $('lima-time');
   const hora = () => { reloj.textContent = new Intl.DateTimeFormat(en ? 'en-US' : 'es-PE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' }).format(new Date()); };
   hora();
   setInterval(hora, 15000);
 
-  // El menú del celular se cierra al elegir una sección, al tocar fuera o con Escape
-  const menu = document.querySelector('.menu');
-  document.addEventListener('click', (e) => { if (!menu.contains(e.target) || e.target.closest('.menu a')) menu.open = false; });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  // El menú del celular y el de idioma se cierran al elegir, al tocar fuera o con Escape
+  const listas = document.querySelectorAll('.menu, .idioma');
+  document.addEventListener('click', (e) => listas.forEach((d) => { if (!d.contains(e.target) || e.target.closest('a')) d.open = false; }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    listas.forEach((d) => { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  });
 
   const hoy = new Date();
   const dos = (n) => String(n).padStart(2, '0');
