@@ -4,7 +4,7 @@
    profundo y arena, la curva abajo a la izquierda en tarjetas,
    campos y botones. La arcilla va solo en formas, nunca en texto.
    ============================================================ */
-
+@font-face { font-family: Figtree; src: url(/assets/fuentes/Figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
 :root{
   --azul:    #0F2F45;
   --mar:     #245E7E;

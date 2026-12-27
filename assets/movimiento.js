@@ -85,8 +85,9 @@
   });
 
   // ---- Lo que se anima al entrar en pantalla, una sola vez
-  $$('.serv svg > *').forEach((p) => p.setAttribute('pathLength', '1'));
-  ['.serv > article', '.unid > figure', '.agen li', '.pasos > li', '.filas > li', '.datos > li'].forEach((s) => $$(s).forEach((e) => pon(e, '--n', [...e.parentElement.children].indexOf(e))));
+  $$('.serv svg :is(path, circle)').forEach((p) => p.setAttribute('pathLength', '1'));
+  $$('.serv > article').forEach((e, i) => { pon(e, '--n', i); pon(e, '--o', i); });
+  ['.unid > figure', '.agen li', '.pasos > li', '.filas > li', '.datos > li'].forEach((s) => $$(s).forEach((e) => pon(e, '--n', [...e.parentElement.children].indexOf(e))));
   const contar = (b) => {
     const fin = Number(b.dataset.n);
     const inicio = performance.now();

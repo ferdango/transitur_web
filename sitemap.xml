@@ -50,6 +50,7 @@
     <image:image><image:loc>https://transitur.pe/assets/fotos/lima-balcones.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/lima-san-francisco.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/lima-museo-larco.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://transitur.pe/es/tours/lima-clasica-y-colonial/</loc>
@@ -61,6 +62,7 @@
     <image:image><image:loc>https://transitur.pe/assets/fotos/lima-balcones.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/lima-san-francisco.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/lima-museo-larco.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://transitur.pe/tours/paracas-ica-day-trip/</loc>
@@ -71,6 +73,7 @@
     <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/lobo-marino.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-catedral.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://transitur.pe/es/tours/full-day-paracas-ica/</loc>
@@ -81,8 +84,10 @@
     <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/lobo-marino.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-catedral.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://transitur.pe/reclamos/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
