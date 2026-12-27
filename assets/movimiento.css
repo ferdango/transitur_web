@@ -258,7 +258,7 @@ form input:focus, form select:focus, form textarea:focus { outline: 3px solid va
 @keyframes suena { 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
 .agen li .ico .r, .datos .ico .r { transition: transform .5s var(--sale); }
 @media (hover: hover) { .agen li:hover .ico .r, .datos li:hover .ico .r { transform: translateX(5px); } }
-form input:not([type=date]):user-valid { background: linear-gradient(var(--arcilla), var(--arcilla)) right 14px center / 17px 10px no-repeat #fff; padding-right: 44px; }
+form input:not([type=date], [role=combobox]):user-valid { background: linear-gradient(var(--arcilla), var(--arcilla)) right 14px center / 17px 10px no-repeat #fff; padding-right: 44px; }
 .rec:active .foto { scale: .985; }
 .rec .foto { transition: border-radius .6s var(--sale), scale .3s; }
 
@@ -293,4 +293,17 @@ form input:not([type=date]):user-valid { background: linear-gradient(var(--arcil
   .hero__pic, .hero__txt { translate: none; opacity: 1; }
   .btn { translate: none; }
   @view-transition { navigation: none; }
+}
+
+/* SOUMA: las cinco estrellas se encienden una por una y las fotos de los rituales se abren en orden */
+@media (prefers-reduced-motion: no-preference) {
+  .mov .souma__sello.ve .estrellas svg { opacity: 0; transform: scale(.3) rotate(-40deg); }
+  .mov .souma__sello.ve.ver .estrellas svg { opacity: 1; transform: none; transition: opacity .3s, transform .8s var(--sale); }
+  .mov .souma__sello.ve.ver .estrellas svg:nth-child(1) { transition-delay: .3s; }
+  .mov .souma__sello.ve.ver .estrellas svg:nth-child(2) { transition-delay: .45s; }
+  .mov .souma__sello.ve.ver .estrellas svg:nth-child(3) { transition-delay: .6s; }
+  .mov .souma__sello.ve.ver .estrellas svg:nth-child(4) { transition-delay: .75s; }
+  .mov .souma__sello.ve.ver .estrellas svg:nth-child(5) { transition-delay: .9s; }
+  .rituales article:nth-child(2) { --n: 1; }
+  .rituales article:nth-child(3) { --n: 2; }
 }

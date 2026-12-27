@@ -62,7 +62,13 @@
     }
   };
   rango.addEventListener('input', elegir);
-  ir.addEventListener('click', () => llenar('#q-pax', rango.value));
+  ir.addEventListener('click', () => {
+    const n = Number(rango.value);
+    const pax = $('#q-pax');
+    $$('input', pax)[n <= 4 ? 0 : n <= 9 ? 1 : 2].checked = true;
+    pax.dataset.exacto = n;
+    medir();
+  });
   grupo.hidden = false;
   grupo.closest('.flota').classList.add('con');
   elegir();
@@ -107,7 +113,7 @@
     if (target.matches('.total')) contar($('b', target));
     setTimeout(() => target.classList.add('listo'), 2200);
   }), { rootMargin: '100000px 0px -14% 0px' });
-  $$('main h2, .cab, .extras > article, .serv, .total, .filas, .datos, .unid > figure, .dentro, .agen, .agen ul, .pasos, .pie__logo').forEach((e) => { e.classList.add('ve'); vigia.observe(e); });
+  $$('main h2, .cab, .extras > article, .souma__sello, .rituales, .serv, .total, .filas, .datos, .unid > figure, .dentro, .agen, .agen ul, .pasos, .pie__logo').forEach((e) => { e.classList.add('ve'); vigia.observe(e); });
 
   // ---- Destinos: las seis fotos pasan a ser un viaje con paradas
   const viaje = $('.dest');
