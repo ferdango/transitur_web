@@ -1,3 +1,5 @@
+# transitur.pe: todo el sitio se puede rastrear.
+# /login/ solo redirige al sistema y ya lleva «noindex».
 User-agent: *
 Allow: /
 

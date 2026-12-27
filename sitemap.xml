@@ -1,6 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://transitur.pe/</loc><xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/"/><xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/></url>
-  <url><loc>https://transitur.pe/es/</loc><xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/"/><xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/></url>
-  <url><loc>https://transitur.pe/reclamos</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://transitur.pe/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/"/>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/portada.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/paracas.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/nazca.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/caral.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/arequipa.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/huaraz.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/refine.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/h1.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/master.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/interior.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://transitur.pe/es/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/"/>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/portada.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/paracas.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/nazca.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/caral.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/arequipa.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/huaraz.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/refine.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/h1.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/master.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/interior.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://transitur.pe/reclamos/</loc>
+  </url>
 </urlset>
