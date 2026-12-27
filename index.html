@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Private Transport in Lima, Peru for Tour Operators | Transitur</title>
@@ -25,9 +25,16 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Transitur Perú: private tourist transport from Lima, Peru">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transitur Perú: your travelers, in good hands">
+<meta name="twitter:description" content="Private vans with driver in Lima, Peru: airport transfers, city tours and trips to Paracas, Ica, Nazca and Caral for travel agencies. Get a quote in US dollars.">
+<meta name="twitter:image" content="https://transitur.pe/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="Transitur Perú: private tourist transport from Lima, Peru">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
@@ -44,10 +51,10 @@
 <header class="top">
   <div class="wrap top__in">
     <a class="top__logo" href="/"><img class="pos" src="/assets/logo.svg" width="206" height="36" alt="Transitur Perú"><img class="neg" src="/assets/logo-negativo.svg" width="206" height="36" alt="Transitur Perú"></a>
-    <nav class="top__nav" aria-label="Main"><a href="#services">Services</a><a href="#destinations">Destinations</a><a href="#fleet">Fleet</a><a href="#agencies">For agencies</a></nav>
+    <nav class="top__nav" aria-label="Main"><a href="#services">Services</a><a href="#tours">Tours</a><a href="#destinations">Destinations</a><a href="#fleet">Fleet</a><a href="#agencies">For agencies</a></nav>
     <details class="idioma"><summary aria-label="EN, Language: English"><svg class="band" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path fill="#fff" d="M0 0H24V16H0Z"/><path fill="#B22234" d="M0 0.00H24V2.29H0ZM0 4.57H24V6.86H0ZM0 9.14H24V11.43H0ZM0 13.71H24V16.00H0Z"/><path fill="#3C3B6E" d="M0 0H11V9.14H0Z"/><path fill="#fff" d="M1.6 1.5h1.3v1.3h-1.3zM4.8 1.5h1.3v1.3h-1.3zM8 1.5h1.3v1.3h-1.3zM3.2 3.95h1.3v1.3h-1.3zM6.4 3.95h1.3v1.3h-1.3zM1.6 6.4h1.3v1.3h-1.3zM4.8 6.4h1.3v1.3h-1.3zM8 6.4h1.3v1.3h-1.3z"/></svg>EN</summary><ul><li><a href="/" hreflang="en" lang="en" aria-label="EN, English" aria-current="true"><svg class="band" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path fill="#fff" d="M0 0H24V16H0Z"/><path fill="#B22234" d="M0 0.00H24V2.29H0ZM0 4.57H24V6.86H0ZM0 9.14H24V11.43H0ZM0 13.71H24V16.00H0Z"/><path fill="#3C3B6E" d="M0 0H11V9.14H0Z"/><path fill="#fff" d="M1.6 1.5h1.3v1.3h-1.3zM4.8 1.5h1.3v1.3h-1.3zM8 1.5h1.3v1.3h-1.3zM3.2 3.95h1.3v1.3h-1.3zM6.4 3.95h1.3v1.3h-1.3zM1.6 6.4h1.3v1.3h-1.3zM4.8 6.4h1.3v1.3h-1.3zM8 6.4h1.3v1.3h-1.3z"/></svg>EN</a></li><li><a href="/es/" hreflang="es" lang="es" aria-label="ES, Español"><svg class="band" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path fill="#fff" d="M0 0H24V16H0Z"/><path fill="#D91023" d="M0 0H8V16H0ZM16 0H24V16H16Z"/></svg>ES</a></li></ul></details>
     <a class="btn btn--s" href="#quote">Get a quote</a>
-    <details class="menu"><summary aria-label="Menu"><span></span></summary><nav aria-label="Menu"><a href="#services">Services</a><a href="#destinations">Destinations</a><a href="#fleet">Fleet</a><a href="#agencies">For agencies</a><a class="btn btn--b" href="#quote">Get a quote</a><span class="menu__pie"><a href="https://wa.me/51966461384" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M6 42L8.9 32A18.5 18.5 0 1 1 16 39.1Z"/><path class="r" d="M17.6 15.5H20.8L22.6 20.3L20.2 22.4C21.4 25 23 26.6 25.6 27.8L27.7 25.4L32.5 27.2V30.4C32.5 31.8 31.2 32.7 29.8 32.5C22 31.4 16.6 26 15.5 18.2C15.3 16.8 16.2 15.5 17.6 15.5Z"/></svg>+51 966 461 384</a><a href="mailto:reservas@transitur.pe"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M5.5 10.5H42.5V37.5H5.5ZM5.5 12L24 26.5L42.5 12"/><path class="r" d="M12 31.5H20"/></svg>reservas@transitur.pe</a></span></nav></details>
+    <details class="menu"><summary aria-label="Menu"><span></span></summary><nav aria-label="Menu"><a href="#services">Services</a><a href="#tours">Tours</a><a href="#destinations">Destinations</a><a href="#fleet">Fleet</a><a href="#agencies">For agencies</a><a class="btn btn--b" href="#quote">Get a quote</a><span class="menu__pie"><a href="https://wa.me/51966461384" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M6 42L8.9 32A18.5 18.5 0 1 1 16 39.1Z"/><path class="r" d="M17.6 15.5H20.8L22.6 20.3L20.2 22.4C21.4 25 23 26.6 25.6 27.8L27.7 25.4L32.5 27.2V30.4C32.5 31.8 31.2 32.7 29.8 32.5C22 31.4 16.6 26 15.5 18.2C15.3 16.8 16.2 15.5 17.6 15.5Z"/></svg>+51 966 461 384</a><a href="mailto:reservas@transitur.pe"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M5.5 10.5H42.5V37.5H5.5ZM5.5 12L24 26.5L42.5 12"/><path class="r" d="M12 31.5H20"/></svg>reservas@transitur.pe</a></span></nav></details>
   </div>
 </header>
 
@@ -68,6 +75,14 @@
       <article><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="9.5" cy="38.5" r="4"/><path d="M9.5 33V24.5H26V12.5H33"/><path class="r" d="M35.5 12.5H44.5"/></svg><h3>Tours in Lima</h3><p>City tours, museums, shopping and restaurants, plus the ruins of Pachacamac and Puruchuco. By the hour or all day.</p></article>
       <article><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="18.5"/><path d="M24 11.5V25.5"/><path class="r" d="M25.5 24H36"/></svg><h3>Full day trips from Lima</h3><p>Paracas, Ica or Caral, there and back to Lima on the same day.</p></article>
       <article><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M4.5 36V15H31L38.5 23L43.5 25V36M8.5 22.5H33M17 36H27.5M4 45.5H25"/><circle cx="12" cy="36.5" r="4"/><circle cx="33" cy="36.5" r="4"/><path class="r" d="M28 45.5H44"/></svg><h3>Longer trips in Peru</h3><p>Two days or more, with the vehicle and its driver at your group’s disposal.</p></article>
+    </div>
+  </section>
+
+  <section id="tours" class="wrap sec sec--next">
+    <div class="cab"><h2>Two trips, planned stop by stop</h2><p class="lead">Both leave from Lima. Take them as they are or add them to your program.</p></div>
+    <div class="recs">
+      <a class="rec" href="/tours/colonial-lima/"><span class="foto"><img src="/assets/fotos/lima-catedral.webp" srcset="/assets/fotos/lima-catedral-1200.webp 1200w, /assets/fotos/lima-catedral.webp 2400w" sizes="(max-width: 820px) 100vw, 50vw" width="2400" height="1590" alt="Lima Cathedral behind the fountain of the Plaza Mayor" loading="lazy"></span><span class="rec__t"><b>Colonial Lima</b><span>Plaza Mayor, the Cathedral, San Francisco and its catacombs, with a guide.</span><small>4 hours</small></span></a>
+      <a class="rec" href="/tours/paracas-ica-day-trip/"><span class="foto"><img src="/assets/fotos/islas-ballestas.webp" srcset="/assets/fotos/islas-ballestas-1200.webp 1200w, /assets/fotos/islas-ballestas.webp 2400w" sizes="(max-width: 820px) 100vw, 50vw" width="2400" height="1503" alt="One of the Ballestas Islands off Paracas, a reddish rock covered with birds" loading="lazy"></span><span class="rec__t"><b>Paracas and Ica Day Trip</b><span>The Ballestas Islands in the morning and the Huacachina dunes at sunset.</span><small>5:00 a.m. to 11:00 p.m.</small></span></a>
     </div>
   </section>
 
@@ -193,7 +208,7 @@
   <div class="wrap">
     <img class="pie__logo" src="/assets/logo-negativo.svg" width="824" height="144" alt="Transitur Perú" loading="lazy">
     <div class="pie__in">
-      <nav aria-label="Explore"><h2>Explore</h2><div class="pie__nav"><a href="#services">Services</a><a href="#destinations">Destinations</a><a href="#fleet">Fleet</a><a href="#agencies">For agencies</a><a href="#quote">Get a quote</a></div></nav>
+      <nav aria-label="Explore"><h2>Explore</h2><div class="pie__nav"><a href="#services">Services</a><a href="#tours">Tours</a><a href="#destinations">Destinations</a><a href="#fleet">Fleet</a><a href="#agencies">For agencies</a><a href="#quote">Get a quote</a></div></nav>
       <div><h2>Talk to us</h2><p class="pie__nav"><a href="https://wa.me/51966461384" target="_blank" rel="noopener">+51 966 461 384</a><a href="mailto:reservas@transitur.pe">reservas@transitur.pe</a></p></div>
       <div><h2>Find us</h2><ul class="redes"><li><a class="red" href="https://wa.me/51966461384" target="_blank" rel="noopener" aria-label="Transitur Perú on WhatsApp" title="WhatsApp"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M6 42L8.9 32A18.5 18.5 0 1 1 16 39.1Z"/><path class="r" d="M17.6 15.5H20.8L22.6 20.3L20.2 22.4C21.4 25 23 26.6 25.6 27.8L27.7 25.4L32.5 27.2V30.4C32.5 31.8 31.2 32.7 29.8 32.5C22 31.4 16.6 26 15.5 18.2C15.3 16.8 16.2 15.5 17.6 15.5Z"/></svg></a></li><li hidden><a class="red" data-falta aria-label="Transitur Perú on Facebook" title="Facebook"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M34.5 6.5H30C24.6 6.5 21.5 9.6 21.5 15V43.5M12.5 23.5H21.5"/><path class="r" d="M24.5 23.5H34.5"/></svg></a></li><li hidden><a class="red" data-falta aria-label="Transitur Perú on Instagram" title="Instagram"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><circle cx="24" cy="25" r="8"/><path d="M16 6.5H32C37.5 6.5 41.5 10.5 41.5 16V32C41.5 37.5 37.5 41.5 32 41.5H16C10.5 41.5 6.5 37.5 6.5 32V16C6.5 10.5 10.5 6.5 16 6.5Z"/><path class="r" d="M31.5 14.5H36.5"/></svg></a></li></ul></div>
       <a class="libro" href="/reclamos/"><svg class="ico" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 13C20 9.5 13 8.5 5.5 8.5V36.5C13 36.5 20 37.5 24 41C28 37.5 35 36.5 42.5 36.5V8.5C35 8.5 28 9.5 24 13ZM24 13V41M11.5 17C14.5 17.2 16.5 17.7 18.5 18.5M11.5 25C14.5 25.2 16.5 25.7 18.5 26.5"/><path class="r" d="M30 21.5H37"/></svg><span><b>Libro de Reclamaciones</b><small>Complaints book</small></span></a>

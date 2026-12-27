@@ -7,6 +7,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/"/>
     <image:image><image:loc>https://transitur.pe/assets/fotos/portada.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-catedral.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/paracas.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/nazca.webp</image:loc></image:image>
@@ -25,6 +27,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/"/>
     <image:image><image:loc>https://transitur.pe/assets/fotos/portada.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-catedral.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/paracas.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/nazca.webp</image:loc></image:image>
@@ -35,6 +39,48 @@
     <image:image><image:loc>https://transitur.pe/assets/fotos/h1.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/master.webp</image:loc></image:image>
     <image:image><image:loc>https://transitur.pe/assets/fotos/interior.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://transitur.pe/tours/colonial-lima/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/colonial-lima/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/lima-clasica-y-colonial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/colonial-lima/"/>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-catedral.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-balcones.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-san-francisco.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-museo-larco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://transitur.pe/es/tours/lima-clasica-y-colonial/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/colonial-lima/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/lima-clasica-y-colonial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/colonial-lima/"/>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-catedral.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-balcones.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-san-francisco.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lima-museo-larco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://transitur.pe/tours/paracas-ica-day-trip/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/full-day-paracas-ica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lobo-marino.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://transitur.pe/es/tours/full-day-paracas-ica/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/full-day-paracas-ica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/islas-ballestas.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/lobo-marino.webp</image:loc></image:image>
+    <image:image><image:loc>https://transitur.pe/assets/fotos/ica.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://transitur.pe/reclamos/</loc>
