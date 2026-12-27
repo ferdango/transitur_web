@@ -499,3 +499,15 @@ option { color: var(--azul); }
   .rituales::-webkit-scrollbar { display: none; }
   .rituales article { flex: 0 0 80%; scroll-snap-align: start; }
 }
+
+/* Registros oficiales: logo de la entidad y qué acredita */
+.formal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(40px, 7vw, 112px); }
+.formal ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 3.4vw, 48px); list-style: none; }
+.formal li { padding-block: 30px 36px; border-top: 1px solid var(--linea); }
+.formal li img { width: auto; max-width: 100%; height: clamp(46px, 4.4vw, 60px); object-fit: contain; object-position: 0 50%; }
+.formal h3 { margin-top: 24px; font-size: clamp(21px, 1.7vw, 25px); }
+.formal li p { margin-top: 8px; color: var(--roca); }
+.formal__n { grid-column: 2; margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--linea); color: var(--roca); font-size: 15px; }
+@media (max-width: 1080px) { .formal { grid-template-columns: minmax(0, 1fr); } .formal ul { margin-top: 44px; } .formal__n { grid-column: 1; } }
+@media (max-width: 560px) { .formal ul { grid-template-columns: minmax(0, 1fr); } .formal li { padding-block: 26px 28px; } .formal li img { height: 56px; } }
+.junto { white-space: nowrap; }
