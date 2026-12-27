@@ -1,6 +1,6 @@
 // Cotización: arma el mensaje en el navegador y abre WhatsApp. Aquí no se guarda nada.
 (() => {
-  const WHATSAPP = '51966459663';
+  const WHATSAPP = '51966461384';
   const en = document.documentElement.lang === 'en';
   const $ = (id) => document.getElementById(id);
 
