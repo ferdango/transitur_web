@@ -36,6 +36,23 @@
     listas.forEach((d) => { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
   });
 
+  // Desde una ficha de servicio se llega al formulario con ese servicio ya elegido
+  const servicio = $('q-service');
+  const programa = $('q-details');
+  const resalta = (c) => { c.classList.remove('lleno'); void c.offsetWidth; c.classList.add('lleno'); };
+  document.querySelectorAll('[data-servicio]').forEach((a) => a.addEventListener('click', () => {
+    // Una visita o el hotel se suman al programa; no cambian el servicio que ya se eligió
+    const { suma } = a.dataset;
+    if (suma && !programa.value.split('\n').includes(suma)) {
+      programa.value = `${programa.value}\n${suma}`.trim();
+      resalta(programa);
+    }
+    if (suma && servicio.value) return;
+    servicio.value = [...servicio.options].find((o) => o.dataset.es === a.dataset.servicio).value;
+    servicio.dispatchEvent(new Event('change', { bubbles: true }));
+    resalta(servicio);
+  }));
+
   const hoy = new Date();
   const dos = (n) => String(n).padStart(2, '0');
   $('q-date').min = `${hoy.getFullYear()}-${dos(hoy.getMonth() + 1)}-${dos(hoy.getDate())}`;

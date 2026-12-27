@@ -43,6 +43,7 @@
   const frase = $('.grupo__va p', grupo);
   const ir = $('.grupo__va .btn', grupo);
   const unidades = $$('.unid figure');
+  const marcas = $$('.marcas span', grupo);
   const sprinter = $$('.dentro li').find((li) => li.textContent.includes('Sprinter'));
   const elegir = () => {
     const n = Number(rango.value);
@@ -53,6 +54,7 @@
     ir.textContent = `${en ? 'Get a quote for' : 'Cotizar para'} ${n}`;
     unidades.forEach((f) => f.classList.toggle('no', n > Number(f.dataset.max)));
     sprinter.classList.toggle('si', n > 8);
+    marcas.forEach((m, i) => m.classList.toggle('si', i === (n <= 6 ? 0 : n <= 8 ? 1 : 2)));
     const fila = unidades[0].parentElement;
     if (fila.scrollWidth > fila.clientWidth + 1) {
       const va = unidades.find((f) => n <= Number(f.dataset.max)) || unidades[unidades.length - 1];
@@ -105,7 +107,7 @@
     if (target.matches('.total')) contar($('b', target));
     setTimeout(() => target.classList.add('listo'), 2200);
   }), { rootMargin: '100000px 0px -14% 0px' });
-  $$('main h2, .cab, .serv, .total, .filas, .datos, .unid > figure, .dentro, .agen, .agen ul, .pasos, .pie__logo').forEach((e) => { e.classList.add('ve'); vigia.observe(e); });
+  $$('main h2, .cab, .extras > article, .serv, .total, .filas, .datos, .unid > figure, .dentro, .agen, .agen ul, .pasos, .pie__logo').forEach((e) => { e.classList.add('ve'); vigia.observe(e); });
 
   // ---- Destinos: las seis fotos pasan a ser un viaje con paradas
   const viaje = $('.dest');

@@ -22,12 +22,22 @@
 .dia .hora { margin-bottom: 8px; font-size: 19px; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .dia h3 + p { margin-top: 12px; max-width: 32em; color: var(--roca); font-size: 18px; }
 
-.inc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(40px, 7vw, 112px); }
+/* Incluye y no incluye, junto a una foto real de la unidad */
+.inc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(40px, 7vw, 112px); align-items: start; }
+.inc figure .foto { aspect-ratio: 1; border-bottom-left-radius: clamp(72px, 9vw, 128px); }
+.inc figcaption { margin-top: 18px; color: var(--roca); font-size: 16px; }
 .inc h2 { font-size: clamp(34px, 4vw, 58px); }
-.inc ul { list-style: none; margin-top: 32px; }
-.inc li { position: relative; padding: 18px 0 18px 34px; border-top: 1px solid #DCD3C5; font-size: 18px; }
-.inc li::before { content: ''; position: absolute; left: 0; top: 26px; width: 14px; height: 14px; background: linear-gradient(var(--azul), var(--azul)) center / 100% 2px no-repeat, linear-gradient(var(--azul), var(--azul)) center / 2px 100% no-repeat; }
-.inc__no li::before { background: linear-gradient(var(--azul), var(--azul)) center / 100% 2px no-repeat; }
+.inc h3 { margin-top: 52px; font-size: clamp(22px, 1.9vw, 27px); }
+.inc ul { list-style: none; margin-top: 28px; }
+.inc h3 + ul { margin-top: 18px; }
+.inc li { position: relative; padding: 17px 0 17px 34px; border-top: 1px solid #DCD3C5; font-size: 19px; font-weight: 500; }
+.inc li::before { content: ''; position: absolute; left: 0; top: 25px; width: 14px; height: 14px; background: linear-gradient(var(--azul), var(--azul)) center / 100% 2.5px no-repeat, linear-gradient(var(--azul), var(--azul)) center / 2.5px 100% no-repeat; }
+.inc .inc__no li { padding-block: 13px; color: var(--roca); font-size: 17px; font-weight: 400; }
+.inc .inc__no li::before { top: 19px; background: linear-gradient(var(--roca), var(--roca)) center / 100% 2px no-repeat; }
+@media (min-width: 821px) {
+  .inc figure { position: sticky; top: 124px; }
+  .dia .con-foto > div:first-child { position: sticky; top: 124px; }
+}
 
 .recorrido .agen .lead { max-width: 28em; }
 .cab .lead a { font-weight: 600; text-underline-offset: 4px; }
@@ -48,6 +58,7 @@
 @media (max-width: 820px) {
   .dia .con-foto, .inc { grid-template-columns: minmax(0, 1fr); }
   .dia .con-foto { gap: 24px; }
+  .inc figure { order: 1; }
   .recorrido .agen__in { padding-bottom: 370px; }
   .hero--paracas .hero__pic { object-position: 48% 50%; }
 }

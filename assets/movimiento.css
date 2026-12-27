@@ -66,6 +66,9 @@
 .cab::before { content: ''; position: absolute; left: 0; right: 36px; bottom: 0; height: 2px; background: var(--mar); }
 .lugares .cab::before { background: var(--niebla); }
 .cab::after { bottom: -8.5px; }
+/* En destinos la única línea es la del viaje */
+.lugares .cab { padding-bottom: 0; }
+.lugares .cab::before, .lugares .cab::after { display: none; }
 .mov .cab.ve::before { right: 100%; }
 .mov .cab.ve::after { right: calc(100% - 32px); }
 .mov .cab.ve.ver::before { right: 36px; transition: right 1.5s var(--frena) .2s; }
@@ -83,8 +86,8 @@
 .mov .serv.ve.ver.dibujado svg :is(path, circle):not(.f, .n) { stroke-dasharray: none; transition: none; }
 .mov .serv.ve svg :is(.f, .n) { fill-opacity: 0; }
 .mov .serv.ve.ver svg :is(.f, .n) { fill-opacity: 1; transition: fill .4s, fill-opacity .9s calc(var(--o) * 130ms + 1s); }
-.mov .serv.ve h3, .mov .serv.ve p { opacity: 0; transform: translateY(16px); }
-.mov .serv.ve.ver h3, .mov .serv.ve.ver p { opacity: 1; transform: none; transition: opacity .8s, transform .8s var(--sale); transition-delay: calc(var(--o) * 130ms + .25s); }
+.mov .serv.ve h3, .mov .serv.ve p, .mov .serv.ve .ir { opacity: 0; transform: translateY(16px); }
+.mov .serv.ve.ver h3, .mov .serv.ve.ver p, .mov .serv.ve.ver .ir { opacity: 1; transform: none; transition: opacity .8s, transform .8s var(--sale); transition-delay: calc(var(--o) * 130ms + .25s); }
 /* Al pasar el cursor (o al centrarse en el celular) la escena se pone en marcha */
 @media (hover: hover) {
   .serv article:hover .escena { --t: #fff; --f: #1C4863; --n: #3B6F8E; background: var(--azul); border-bottom-left-radius: 96px; }
@@ -119,7 +122,7 @@
 @media (hover: hover) { .brillo:hover::before { opacity: 1; } }
 
 /* ---- Destinos: un viaje de seis paradas ---- */
-.viaje { position: relative; height: 560vh; margin-top: clamp(64px, 7vw, 104px); background: var(--arena); --borde: max((100vw - 1280px) / 2, clamp(20px, 4.5vw, 64px)); --curva: clamp(72px, 17vh, 184px); }
+.viaje { position: relative; height: 560vh; margin-top: clamp(48px, 5vw, 76px); background: var(--arena); --borde: max((100vw - 1280px) / 2, clamp(20px, 4.5vw, 64px)); --curva: clamp(72px, 17vh, 184px); }
 .viaje__esc { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; border-bottom-left-radius: var(--curva); background: var(--azul); }
 .viaje article { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 calc((1 - var(--p, 0)) * 100%) round 0 0 0 calc((1 - var(--p, 0)) * 70vh)); }
 .viaje article.fuera { visibility: hidden; }
@@ -146,7 +149,7 @@
 /* ---- Flota: la ruta es el control ---- */
 .con .cab { padding-bottom: 0; }
 .con .cab::before, .con .cab::after { display: none; }
-.grupo { margin-top: clamp(36px, 4vw, 56px); }
+.grupo:not([hidden]) { display: flex; flex-direction: column; margin-top: clamp(48px, 6vw, 88px); }
 .grupo__fila { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
 .grupo label { margin: 0; font-size: 18px; font-weight: 500; }
 .grupo output { display: flex; align-items: baseline; gap: 14px; font-size: 22px; font-weight: 600; }
@@ -159,6 +162,11 @@
 .grupo input::-webkit-slider-thumb { -webkit-appearance: none; width: 61px; height: 36px; border: 0; border-radius: 0; background: var(--arcilla); box-shadow: -5px 0 0 var(--arena), 5px 0 0 var(--arena); transition: scale .25s var(--sale); }
 .grupo input::-moz-range-thumb { width: 61px; height: 36px; border: 0; border-radius: 0; background: var(--arcilla); box-shadow: -5px 0 0 var(--arena), 5px 0 0 var(--arena); }
 .grupo input:hover::-webkit-slider-thumb { scale: 1.1; }
+/* La escala dice qué unidad toca en cada tramo; mide lo mismo que el recorrido del control */
+.marcas { display: grid; grid-template-columns: 5.5fr 2fr 6.5fr; margin-inline: 30px; }
+.marcas span { padding: 2px 12px 2px 14px; border-left: 1px solid #CDBFAB; color: var(--roca); font-size: 16px; line-height: 1.35; transition: color .3s, border-color .3s; }
+.marcas b { display: block; font-weight: 600; }
+.marcas .si { color: var(--azul); border-color: var(--azul); }
 .unid figure { transition: opacity .45s, translate .6s var(--sale); }
 .unid figure.no { opacity: .5; translate: 0 10px; }
 .dentro li { transition: padding-left .5s var(--sale), background-color .45s; }
@@ -257,8 +265,6 @@ form input:not([type=date]):user-valid { background: linear-gradient(var(--arcil
 @media (max-width: 1080px) { .agen__t { right: -120px; } }
 @media (max-width: 820px) {
   .viaje { --curva: 72px; height: 520vh; margin-top: 44px; }
-  .lugares .cab { padding-bottom: 0; }
-  .lugares .cab::before, .lugares .cab::after { display: none; }
   .viaje .dest__txt { left: clamp(24px, 6vw, 72px); right: clamp(20px, 4.5vw, 64px); bottom: 124px; }
   .viaje h3 { font-size: clamp(60px, 19vw, 130px); }
   .viaje__ir { left: clamp(24px, 6vw, 72px); right: clamp(20px, 4.5vw, 64px); bottom: 36px; }
@@ -266,7 +272,11 @@ form input:not([type=date]):user-valid { background: linear-gradient(var(--arcil
   .ruta::after { width: 29px; height: 17px; top: -7.5px; left: calc(var(--r, 0) * (100% - 29px)); }
   .ruta button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ruta button { height: 44px; padding: 0; }
-  .grupo__va { flex-basis: 100%; }
+  /* En el celular: número, control y recién entonces el botón */
+  .grupo__fila { display: contents; }
+  .grupo input { order: 1; }
+  .marcas { display: none; }
+  .grupo__va { order: 2; flex: none; margin-top: 14px; }
   .grupo__va p { min-height: 0; }
   .agen__t { right: -10px; height: 340px; }
   .mov .pasos.ve li { clip-path: inset(-10px 0 100% -20px); }
