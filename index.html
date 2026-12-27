@@ -216,6 +216,10 @@
           <div><label for="q-name">Contact name</label><input id="q-name" autocomplete="name" maxlength="120" required></div>
           <div class="pais"><label for="q-country">Country</label><input id="q-country" placeholder="Search for a country" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" required role="combobox" aria-expanded="false" aria-controls="q-paises" aria-autocomplete="list"><ul id="q-paises" role="listbox" aria-label="Country" hidden></ul><p class="pais__no" role="status" hidden>No matches</p></div>
         </div>
+        <div class="cel"><label for="q-phone">Mobile number</label>
+          <div class="cel__c"><button id="q-prefix" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="q-prefix-box" aria-label="Country code: United States +1"><img src="/assets/banderas/us.svg" width="24" height="16" alt=""><span>+1</span></button><input id="q-phone" type="tel" autocomplete="tel-national" placeholder="Number" maxlength="24" required></div>
+          <div id="q-prefix-box" class="cel__caja" hidden><input id="q-prefix-find" type="text" placeholder="Search country or code" aria-label="Search country or code" autocomplete="off" spellcheck="false" maxlength="40" role="combobox" aria-expanded="false" aria-controls="q-prefijos" aria-autocomplete="list"><ul id="q-prefijos" role="listbox" aria-label="Search country or code" hidden></ul><p role="status" hidden>No matches</p></div>
+        </div>
         <label for="q-service">Service</label>
         <select id="q-service" required>
           <option value="">Choose a service</option>
@@ -226,9 +230,9 @@
           <option data-es="Programa completo">Full program</option>
           <option data-es="Otro">Other</option>
         </select>
-        <div class="dos">
+        <div class="dos dos--pax">
           <div><label for="q-date">Start date</label><input id="q-date" type="date" required></div>
-          <fieldset id="q-pax" class="pax"><legend>Passengers</legend><div><label><input type="radio" name="pax" value="1–4" required><span>1–4</span></label><label><input type="radio" name="pax" value="5–9"><span>5–9</span></label><label><input type="radio" name="pax" value="10–15"><span>10–15</span></label></div></fieldset>
+          <fieldset id="q-pax" class="pax"><legend>Passengers</legend><div><label><input type="radio" name="pax" value="1–4" required><span>1–4</span></label><label><input type="radio" name="pax" value="5–9"><span>5–9</span></label><label><input type="radio" name="pax" value="10–15"><span>10–15</span></label><label><input type="radio" name="pax" value="16 or more / 16 o más"><span>16 or more</span></label></div></fieldset>
         </div>
         <label for="q-details">Program</label>
         <textarea id="q-details" rows="4" maxlength="900" placeholder="E.g. airport to Miraflores, flight arriving at 6:00 a.m., then two days in Paracas"></textarea>

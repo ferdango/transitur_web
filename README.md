@@ -12,7 +12,7 @@ Sitio público de Transitur Perú SAC en GitHub Pages (dominio `transitur.pe`, D
 | `/reclamos` | Libro de Reclamaciones virtual (Ley N° 29571). Guarda en el proyecto Supabase de reclamaciones con la clave pública; solo puede insertar mediante la RPC `registrar_reclamacion` |
 | cualquier otra | `404.html` con enlaces al inicio, al sistema y al libro |
 
-La landing usa `assets/landing.css` y `assets/landing.js`. El formulario arma un mensaje de WhatsApp en el navegador: no guarda ni envía datos.
+La landing usa `assets/landing.css` y `assets/landing.js`. El formulario arma un mensaje de WhatsApp en el navegador: no guarda ni envía datos. El país y el prefijo del celular usan la misma lista de `landing.js`; las banderas están en `assets/banderas/` (country-flag-icons, licencia MIT).
 
 Sigue el manual de marca v3.1 «T en ruta · Ruta pintada» (Figtree, azul profundo y arcilla; la arcilla solo en formas, nunca como texto sobre blanco). Los colores están en `:root` de `landing.css`; logo, ilustraciones y unidades son los `assets/*.svg`. Las imágenes para compartir son los `assets/og-*.jpg` (1200×630). Al agregar una página: título, descripción, canonical, hreflang en ambos idiomas, Open Graph y su entrada en `sitemap.xml`; si trae fotos de terceros, sumarlas a los créditos. Servicios, capacidades y condiciones salen del Tarifario 2027 (sin precios).
 

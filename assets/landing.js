@@ -6,8 +6,8 @@
 
   // En inglés las etiquetas van también en español, para que el equipo en Lima lea el pedido al vuelo.
   const T = en
-    ? { hola: 'Hello Transitur, I would like a quote.\n(Solicitud de cotización)', nombre: 'Contact name / Nombre de contacto', pais: 'Country / País', servicio: 'Service / Servicio', fecha: 'Start date / Fecha de inicio', pax: 'Passengers / Pasajeros', programa: 'Program / Programa' }
-    : { hola: 'Hola, Transitur. Quiero una cotización.', nombre: 'Nombre de contacto', pais: 'País', servicio: 'Servicio', fecha: 'Fecha de inicio', pax: 'Pasajeros', programa: 'Programa' };
+    ? { hola: 'Hello Transitur, I would like a quote.\n(Solicitud de cotización)', nombre: 'Contact name / Nombre de contacto', pais: 'Country / País', celular: 'Mobile / Celular', servicio: 'Service / Servicio', fecha: 'Start date / Fecha de inicio', pax: 'Passengers / Pasajeros', programa: 'Program / Programa' }
+    : { hola: 'Hola, Transitur. Quiero una cotización.', nombre: 'Nombre de contacto', pais: 'País', celular: 'Celular', servicio: 'Servicio', fecha: 'Fecha de inicio', pax: 'Pasajeros', programa: 'Programa' };
 
   // El menú va en negativo sobre la portada y pasa a blanco al bajar
   const top = document.querySelector('.top');
@@ -53,93 +53,169 @@
     resalta(servicio);
   }));
 
-  // País: se escribe para buscar, en español o en inglés y sin importar las tildes, y se elige de la lista
-  {
-    const campo = $('q-country');
-    const lista = $('q-paises');
-    const nada = lista.nextElementSibling;
-    const codigos = 'AF AX AL DZ AS AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BQ BA BW BR BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MK MP NO OM PK PW PS PA PG PY PE PH PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UY UZ VU VA VE VN VG VI WF EH YE ZM ZW'.split(' ');
+  // País y prefijo: se escribe para buscar, en español o en inglés y sin importar las tildes, y se elige de la lista
+  const llano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const paises = (() => {
+    const datos = 'AF93 AX358 AL355 DZ213 AS1 AD376 AO244 AI1 AG1 AR54 AM374 AW297 AU61 AT43 AZ994 BS1 BH973 BD880 BB1 BY375 BE32 BZ501 BJ229 BM1 BT975 BO591 BQ599 BA387 BW267 BR55 BN673 BG359 BF226 BI257 CV238 KH855 CM237 CA1 KY1 CF236 TD235 CL56 CN86 CX61 CC61 CO57 KM269 CG242 CD243 CK682 CR506 CI225 HR385 CU53 CW599 CY357 CZ420 DK45 DJ253 DM1 DO1 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FK500 FO298 FJ679 FI358 FR33 GF594 PF689 GA241 GM220 GE995 DE49 GH233 GI350 GR30 GL299 GD1 GP590 GU1 GT502 GG44 GN224 GW245 GY592 HT509 HN504 HK852 HU36 IS354 IN91 ID62 IR98 IQ964 IE353 IM44 IL972 IT39 JM1 JP81 JE44 JO962 KZ7 KE254 KI686 KP850 KR82 KW965 KG996 LA856 LV371 LB961 LS266 LR231 LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MQ596 MR222 MU230 YT262 MX52 FM691 MD373 MC377 MN976 ME382 MS1 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NC687 NZ64 NI505 NE227 NG234 NU683 NF672 MK389 MP1 NO47 OM968 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1 QA974 RE262 RO40 RU7 RW250 BL590 SH290 KN1 LC1 MF590 PM508 VC1 WS685 SM378 ST239 SA966 SN221 RS381 SC248 SL232 SG65 SX1 SK421 SI386 SB677 SO252 ZA27 SS211 ES34 LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TK690 TO676 TT1 TN216 TR90 TM993 TC1 TV688 UG256 UA380 AE971 GB44 US1 UY598 UZ998 VU678 VA39 VE58 VN84 VG1 VI1 WF681 EH212 YE967 ZM260 ZW263';
     const otros = { US: 'usa eeuu ee uu america', GB: 'uk inglaterra england escocia scotland gales wales', NL: 'holanda holland', AE: 'uae emiratos', KR: 'corea', CZ: 'checoslovaquia czech' };
-    const llano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const nombres = (idioma) => { const n = new Intl.DisplayNames(idioma, { type: 'region' }); const c = new Intl.DisplayNames(idioma, { type: 'region', style: 'short' }); return (k) => (k === 'HK' || k === 'MO' ? c : n).of(k); };
     const [propio, otro] = (en ? ['en', 'es'] : ['es', 'en']).map(nombres);
-    const paises = codigos
-      .map((k) => ({ nombre: propio(k), clave: llano(propio(k)), busca: ` ${llano(`${propio(k)} ${otro(k)} ${otros[k] || ''}`)} ${k.toLowerCase()} ` }))
-      .sort((a, b) => a.nombre.localeCompare(b.nombre, en ? 'en' : 'es'));
-    let elegido = '';
-    let va = -1;
+    return datos.split(' ').map((d) => {
+      const k = d.slice(0, 2);
+      const tel = d.slice(2);
+      const nombre = propio(k);
+      return { k, tel, nombre, clave: llano(nombre), busca: ` ${llano(`${nombre} ${otro(k)} ${otros[k] || ''}`)} ${k.toLowerCase()} ${tel} ` };
+    }).sort((a, b) => a.nombre.localeCompare(b.nombre, en ? 'en' : 'es'));
+  })();
+  // Varios países comparten prefijo: este es el que va primero
+  const primero = { 1: 'US', 7: 'RU', 39: 'IT', 44: 'GB', 47: 'NO', 61: 'AU', 64: 'NZ', 212: 'MA', 262: 'RE', 290: 'SH', 358: 'FI', 590: 'GP', 599: 'CW' };
+  const esPrimero = (p) => !primero[p.tel] || primero[p.tel] === p.k;
+  const hallar = (texto) => {
+    const q = llano(texto);
+    const peso = (p) => (p.tel === q ? 4 + esPrimero(p) : 0) + p.clave.startsWith(q);
+    return paises.filter((p) => p.busca.includes(` ${q}`)).sort((a, b) => peso(b) - peso(a));
+  };
 
-    const marcar = (i) => {
-      const filas = lista.children;
-      filas[va]?.classList.remove('va');
+  // Lista con buscador: la usan el país y el prefijo del celular
+  const buscador = (campo, { fila, actual, elegir }) => {
+    const lista = $(campo.getAttribute('aria-controls'));
+    const nada = lista.nextElementSibling;
+    let hay = [];
+    let va = -1;
+    const marcar = (i, mover = true) => {
+      lista.children[va]?.classList.remove('va');
       va = i;
-      const f = filas[va];
+      const f = lista.children[va];
       if (!f) { campo.removeAttribute('aria-activedescendant'); return; }
       f.classList.add('va');
       campo.setAttribute('aria-activedescendant', f.id);
+      if (!mover) return;
       if (f.offsetTop < lista.scrollTop) lista.scrollTop = f.offsetTop - 6;
       else if (f.offsetTop + f.offsetHeight > lista.scrollTop + lista.clientHeight) lista.scrollTop = f.offsetTop + f.offsetHeight - lista.clientHeight + 6;
     };
     const cerrar = () => { lista.hidden = true; nada.hidden = true; campo.setAttribute('aria-expanded', 'false'); marcar(-1); };
-    const hallar = (texto) => {
-      const q = llano(texto);
-      return paises.filter((p) => p.busca.includes(` ${q}`)).sort((a, b) => b.clave.startsWith(q) - a.clave.startsWith(q));
-    };
     const abrir = (todos) => {
-      const q = todos ? '' : campo.value;
-      const hay = llano(q) ? hallar(q) : paises;
+      const q = todos ? '' : llano(campo.value);
+      hay = q ? hallar(q) : paises;
+      const ya = actual();
       lista.replaceChildren(...hay.map((p, i) => {
         const li = document.createElement('li');
-        li.id = `q-pais-${i}`;
+        li.id = `${lista.id}-${i}`;
         li.role = 'option';
-        li.textContent = p.nombre;
-        li.ariaSelected = String(p.nombre === elegido);
+        li.ariaSelected = String(p === ya);
+        li.append(...fila(p));
         return li;
       }));
       lista.hidden = !hay.length;
       nada.hidden = !!hay.length;
       campo.setAttribute('aria-expanded', String(!!hay.length));
       va = -1;
-      const i = hay.findIndex((p) => p.nombre === elegido);
       lista.scrollTop = 0;
-      marcar(i >= 0 ? i : llano(q) && hay.length ? 0 : -1);
+      const i = hay.indexOf(ya);
+      marcar(q ? 0 : i);
     };
-    const validar = () => campo.setCustomValidity(campo.value.trim() && campo.value !== elegido ? (en ? 'Choose a country from the list' : 'Elige un país de la lista') : '');
-    const elegir = (nombre) => {
-      elegido = nombre;
-      campo.value = nombre;
-      validar();
-      cerrar();
-      campo.dispatchEvent(new Event('change', { bubbles: true }));
-    };
-
-    campo.addEventListener('focus', () => campo.select());
-    campo.addEventListener('click', () => { if (lista.hidden) abrir(campo.value === elegido); });
-    campo.addEventListener('input', () => { elegido = ''; validar(); abrir(); });
     campo.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        if (lista.hidden) { abrir(campo.value === elegido); return; }
-        const n = lista.children.length;
-        marcar(e.key === 'ArrowDown' ? (va + 1) % n : (va <= 0 ? n : va) - 1);
-      } else if (e.key === 'Enter' && !lista.hidden) {
+        if (lista.hidden) { if (nada.hidden) abrir(!!actual()); return; }
+        marcar(e.key === 'ArrowDown' ? (va + 1) % hay.length : (va <= 0 ? hay.length : va) - 1);
+      } else if (e.key === 'Enter' && !(lista.hidden && nada.hidden)) {
         e.preventDefault();
-        if (lista.children[va]) elegir(lista.children[va].textContent);
-      } else if (e.key === 'Escape') cerrar();
+        if (hay[va]) elegir(hay[va]);
+      }
     });
     // Tocar una fila no le quita el foco al campo
+    const cual = (e) => [...lista.children].indexOf(e.target.closest('li'));
     lista.addEventListener('mousedown', (e) => e.preventDefault());
-    lista.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li && !li.classList.contains('va')) { lista.children[va]?.classList.remove('va'); va = [...lista.children].indexOf(li); li.classList.add('va'); campo.setAttribute('aria-activedescendant', li.id); } });
-    lista.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) elegir(li.textContent); });
+    lista.addEventListener('mousemove', (e) => { const i = cual(e); if (i >= 0 && i !== va) marcar(i, false); });
+    lista.addEventListener('click', (e) => { const i = cual(e); if (i >= 0) elegir(hay[i]); });
+    return { abrir, cerrar, abierto: () => !(lista.hidden && nada.hidden) };
+  };
+
+  // Celular: el prefijo sale del idioma del navegador, sigue al país elegido y se puede cambiar a mano
+  const numero = $('q-phone');
+  const prefijo = $('q-prefix');
+  const caja = $('q-prefix-box');
+  const busca = $('q-prefix-find');
+  let pre;
+  let aMano = false;
+  const bandera = (p) => { const i = new Image(24, 16); i.loading = 'lazy'; i.alt = ''; i.src = `/assets/banderas/${p.k.toLowerCase()}.svg`; return i; };
+  const texto = (t, c) => { const e = document.createElement('span'); e.textContent = t; if (c) e.className = c; return e; };
+  const ponPrefijo = (p) => {
+    pre = p;
+    const b = bandera(p);
+    b.loading = 'eager';
+    prefijo.replaceChildren(b, texto(`+${p.tel}`));
+    prefijo.setAttribute('aria-label', `${en ? 'Country code' : 'Prefijo'}: ${p.nombre} +${p.tel}`);
+  };
+  const region = (navigator.languages || []).map((l) => l.split('-').pop()).find((r) => /^[A-Z]{2}$/.test(r) && paises.some((p) => p.k === r));
+  ponPrefijo(paises.find((p) => p.k === (region || (en ? 'US' : 'PE'))));
+  const cerrarCaja = () => { caja.hidden = true; prefijo.setAttribute('aria-expanded', 'false'); lp.cerrar(); };
+  const lp = buscador(busca, {
+    actual: () => pre,
+    fila: (p) => [bandera(p), texto(p.nombre), texto(`+${p.tel}`, 'cel__n')],
+    elegir: (p) => { aMano = true; ponPrefijo(p); cerrarCaja(); numero.focus(); },
+  });
+  prefijo.addEventListener('click', () => {
+    if (!caja.hidden) { cerrarCaja(); return; }
+    caja.hidden = false;
+    prefijo.setAttribute('aria-expanded', 'true');
+    busca.value = '';
+    lp.abrir(true);
+    busca.focus({ preventScroll: true });
+  });
+  busca.addEventListener('input', (e) => { e.stopPropagation(); lp.abrir(); });
+  busca.addEventListener('change', (e) => e.stopPropagation());
+  caja.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cerrarCaja(); prefijo.focus(); } });
+  caja.parentElement.addEventListener('focusout', (e) => { if (!caja.hidden && !caja.parentElement.contains(e.relatedTarget)) cerrarCaja(); });
+  document.addEventListener('pointerdown', (e) => { if (!caja.hidden && !caja.parentElement.contains(e.target)) cerrarCaja(); });
+  // Si pegan el número completo (+56 9…), el prefijo pasa a su botón
+  const separar = () => {
+    const t = numero.value.trim();
+    const inicio = /^\(?(\+|00)/;
+    if (!inicio.test(t)) return;
+    const d = t.replace(inicio, '').replace(/\D/g, '');
+    const de = [3, 2, 1].map((n) => paises.filter((p) => p.tel === d.slice(0, n))).find((l) => l.length);
+    if (!de || d.length < 8) return;
+    const p = de.includes(pre) ? pre : de.find(esPrimero) || de[0];
+    aMano = true;
+    ponPrefijo(p);
+    let quita = p.tel.length;
+    numero.value = t.replace(inicio, '').replace(/\d/g, (c) => (quita-- > 0 ? '' : c)).replace(/^[\s).-]+/, '').trim();
+  };
+  const validarNumero = () => {
+    const t = numero.value.trim();
+    const n = t.replace(/\D/g, '').length;
+    numero.setCustomValidity(t && (n < 6 || n > 14 || /[^\d\s().+-]/.test(t)) ? (en ? 'Enter a valid mobile number' : 'Escribe un número de celular válido') : '');
+  };
+  numero.addEventListener('input', () => { separar(); validarNumero(); });
+
+  {
+    const campo = $('q-country');
+    let elegido = null;
+    const validar = () => campo.setCustomValidity(campo.value.trim() && !elegido ? (en ? 'Choose a country from the list' : 'Elige un país de la lista') : '');
+    const elegir = (p) => {
+      elegido = p;
+      campo.value = p.nombre;
+      validar();
+      l.cerrar();
+      if (!aMano) ponPrefijo(p);
+      campo.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const l = buscador(campo, { actual: () => elegido, fila: (p) => [p.nombre], elegir });
+    campo.addEventListener('focus', () => campo.select());
+    campo.addEventListener('click', () => { if (!l.abierto()) l.abrir(!!elegido); });
+    campo.addEventListener('input', () => { elegido = null; validar(); l.abrir(); });
+    campo.addEventListener('keydown', (e) => { if (e.key === 'Escape') l.cerrar(); });
     // Al salir, un nombre completo o una sola coincidencia se da por elegido
     campo.addEventListener('blur', () => {
-      if (campo.value.trim() && campo.value !== elegido) {
-        const q = llano(campo.value);
-        const hay = q ? hallar(q) : [];
+      const q = llano(campo.value);
+      if (q && !elegido) {
+        const hay = hallar(q);
         const p = hay.find((x) => x.clave === q) || (hay.length === 1 && hay[0]);
-        if (p) { elegir(p.nombre); return; }
+        if (p) { elegir(p); return; }
       }
-      cerrar();
+      l.cerrar();
     });
   }
 
@@ -164,6 +240,7 @@
       '',
       `${T.nombre}: ${val('q-name')}`,
       `${T.pais}: ${val('q-country')}`,
+      `${T.celular}: +${pre.tel} ${val('q-phone')}`,
       `${T.servicio}: ${opcion.text}${es !== opcion.text ? ` / ${es}` : ''}`,
       `${T.fecha}: ${fecha}`,
       `${T.pax}: ${pax.querySelector(':checked').value}${pax.dataset.exacto ? ` (${pax.dataset.exacto})` : ''}`,
