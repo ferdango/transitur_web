@@ -41,6 +41,7 @@ dd a:hover, dd a:focus-visible, .lista a:hover, .lista a:focus-visible { backgro
 .ir:hover, .ir:focus-visible, .serv article:hover .ir, .rec:hover .ir, .rec:focus-visible .ir { background-size: 100% 4px, 100% 1.5px; }
 ::selection { background: var(--niebla); color: var(--azul); }
 img, svg { display: block; max-width: 100%; height: auto; }
+picture { display: contents; } /* solo elige el archivo: la caja es la del img */
 :focus-visible { outline: 3px solid var(--mar); outline-offset: 3px; }
 .agen :focus-visible, .souma :focus-visible, .pie :focus-visible, .hero :focus-visible, .top:not(.fija) > .wrap > :focus-visible, .top:not(.fija) summary:focus-visible { outline-color: var(--niebla); }
 .wrap { width: min(1280px, 100% - clamp(40px, 9vw, 128px)); margin-inline: auto; }

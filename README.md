@@ -18,6 +18,8 @@ Sigue el manual de marca v3.1 «T en ruta · Ruta pintada» (Figtree, azul profu
 
 Íconos: retícula 48 × 48, trazo de 3, cantos rectos y un solo tramo de arcilla (`.r`), con una capa de luz en niebla (`.n`). Las microinteracciones comunes están en `assets/micro.js` y `assets/movimiento.css`; se apagan con «reducir movimiento». Figtree se sirve desde `assets/fuentes/` (licencia OFL), sin Google Fonts. Al cambiar una página, actualizar su `lastmod` en `sitemap.xml`.
 
+Velocidad: las fotos se sirven en AVIF desde `assets/fotos/avif/`, con el WebP como respaldo. Al agregar o cambiar una foto, poner el `<img>` con su `sizes` y ejecutar `python3 herramientas/fotos.py`, que crea los tamaños y arma el `<picture>`. En el celular, las fotos a pantalla completa usan un recorte vertical: si cambia su `object-position`, cambiarlo también en `VERTICAL`. GitHub Pages ya entrega el sitio con caché Varnish (Fastly), con un nodo en Lima.
+
 No publicar aquí documentos internos (reservas, calendarios, reportes): este repositorio es público y su historial también.
 
 `320984146fc0e8e8955ad48b2a196303.txt` es la clave pública de IndexNow (avisa a Bing y otros buscadores) y `google86205f1f61584e6b.html` verifica Google Search Console: no borrarlos.
