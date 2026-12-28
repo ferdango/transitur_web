@@ -132,7 +132,7 @@
 .viaje h3 { margin-left: -.05em; font-size: clamp(60px, min(13vw, 26vh), 220px); line-height: .95; letter-spacing: -.045em; }
 .viaje .dest__txt p { max-width: 30em; margin-top: 14px; font-size: clamp(17px, 1.4vw, 20px); }
 .viaje .dest__txt .dur { margin-top: 4px; font-weight: 600; }
-.viaje__ir { position: absolute; z-index: 3; right: var(--borde); bottom: clamp(44px, 9vh, 92px); }
+.viaje__ir { position: absolute; z-index: 3; right: max(var(--borde), 132px); bottom: clamp(44px, 9vh, 92px); }
 /* La ruta: seis cruces y la arcilla que va de parada en parada */
 .ruta { position: absolute; z-index: 3; top: 124px; left: var(--borde); right: var(--borde); height: 2px; background: rgb(255 255 255 / .42); }
 .ruta::before { content: ''; position: absolute; inset: 0; background: #fff; transform: scaleX(var(--r, 0)); transform-origin: left; }
@@ -254,7 +254,7 @@ form input:focus, form select:focus, form textarea:focus { outline: 3px solid va
 }
 
 /* ---- Detalles: WhatsApp suena, los íconos avanzan, el dato completo se marca ---- */
-.btn:hover .ico .r, .red:hover .ico .r, .barra__wa:active .ico .r, .con-ico:hover .ico .r { animation: suena .7s; transform-origin: 24px 24px; }
+.btn:hover .ico .r, .red:hover .ico .r, .wa:hover .ico .r, .barra__wa:active .ico .r, .con-ico:hover .ico .r { animation: suena .7s; transform-origin: 24px 24px; }
 @keyframes suena { 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
 .agen li .ico .r, .datos .ico .r { transition: transform .5s var(--sale); }
 @media (hover: hover) { .agen li:hover .ico .r, .datos li:hover .ico .r { transform: translateX(5px); } }

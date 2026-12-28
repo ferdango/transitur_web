@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://transitur.pe/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/"/>
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://transitur.pe/es/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/"/>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://transitur.pe/tours/colonial-lima/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/colonial-lima/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/lima-clasica-y-colonial/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/colonial-lima/"/>
@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://transitur.pe/es/tours/lima-clasica-y-colonial/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/colonial-lima/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/lima-clasica-y-colonial/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/colonial-lima/"/>
@@ -84,7 +84,7 @@
   </url>
   <url>
     <loc>https://transitur.pe/tours/paracas-ica-day-trip/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/full-day-paracas-ica/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
@@ -96,7 +96,7 @@
   </url>
   <url>
     <loc>https://transitur.pe/es/tours/full-day-paracas-ica/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://transitur.pe/es/tours/full-day-paracas-ica/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://transitur.pe/tours/paracas-ica-day-trip/"/>
@@ -108,6 +108,6 @@
   </url>
   <url>
     <loc>https://transitur.pe/reclamos/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
