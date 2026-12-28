@@ -6,8 +6,8 @@
 
   // En inglés las etiquetas van también en español, para que el equipo en Lima lea el pedido al vuelo.
   const T = en
-    ? { hola: 'Hello Transitur, I would like a quote.\n(Solicitud de cotización)', nombre: 'Contact name / Nombre de contacto', pais: 'Country / País', celular: 'Mobile / Celular', servicio: 'Service / Servicio', fecha: 'Start date / Fecha de inicio', pax: 'Passengers / Pasajeros', programa: 'Program / Programa' }
-    : { hola: 'Hola, Transitur. Quiero una cotización.', nombre: 'Nombre de contacto', pais: 'País', celular: 'Celular', servicio: 'Servicio', fecha: 'Fecha de inicio', pax: 'Pasajeros', programa: 'Programa' };
+    ? { hola: 'Hello Transitur, I would like a quote.\n(Solicitud de cotización)', nombre: 'Contact name / Nombre de contacto', pais: 'Country / País', celular: 'Mobile / Celular', correo: 'Email / Correo', servicio: 'Service / Servicio', fecha: 'Start date / Fecha de inicio', pax: 'Passengers / Pasajeros', programa: 'Program / Programa' }
+    : { hola: 'Hola, Transitur. Quiero una cotización.', nombre: 'Nombre de contacto', pais: 'País', celular: 'Celular', correo: 'Correo', servicio: 'Servicio', fecha: 'Fecha de inicio', pax: 'Pasajeros', programa: 'Programa' };
 
   // El menú va en negativo sobre la portada y pasa a blanco al bajar
   const top = document.querySelector('.top');
@@ -241,6 +241,7 @@
       `${T.nombre}: ${val('q-name')}`,
       `${T.pais}: ${val('q-country')}`,
       `${T.celular}: +${pre.tel} ${val('q-phone')}`,
+      ...(val('q-email') ? [`${T.correo}: ${val('q-email')}`] : []),
       `${T.servicio}: ${opcion.text}${es !== opcion.text ? ` / ${es}` : ''}`,
       `${T.fecha}: ${fecha}`,
       `${T.pax}: ${pax.querySelector(':checked').value}${pax.dataset.exacto ? ` (${pax.dataset.exacto})` : ''}`,
