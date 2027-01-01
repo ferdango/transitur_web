@@ -7,28 +7,34 @@
   const F = "font-family:Figtree,'Helvetica Neue',Helvetica,Arial,sans-serif;";
   const datos = () => Object.fromEntries([...new FormData($('datos'))].map(([k, v]) => [k, v.trim()]));
 
-  const fila = (icono, alt, href, texto) => `<tr>
-<td width="26" valign="middle" style="width:26px;padding:3px 0;"><img src="${BASE}${icono}.png" width="16" height="16" alt="${alt}" style="display:block;width:16px;height:16px;border:0;"></td>
-<td valign="middle" style="padding:3px 0;${F}font-size:14px;line-height:18px;white-space:nowrap;"><a href="${href}" target="_blank" style="color:#0F2F45;text-decoration:none;">${texto}</a></td>
+  /* Un dato por línea: qué es, y el dato con su enlace */
+  const fila = (que, href, texto) => `<tr>
+<td valign="top" style="padding:0 18px 6px 0;${F}font-size:13px;line-height:18px;color:#58646A;white-space:nowrap;">${que}</td>
+<td valign="top" style="padding:0 0 6px;${F}font-size:13px;line-height:18px;white-space:nowrap;"><a href="${href}" target="_blank" style="color:#0F2F45;font-weight:600;text-decoration:none;">${texto}</a></td>
 </tr>`;
+  const tabla = 'cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"';
 
   const firma = d => {
     const wa = `https://wa.me/${d.tel.replace(/\D/g, '')}`;
-    return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+    return `<table ${tabla}>
 <tr>
-<td width="240" valign="middle" style="width:240px;padding:0;"><a href="https://transitur.pe/" target="_blank" style="text-decoration:none;"><img src="${BASE}transitur-firma.gif" width="240" height="200" alt="Transitur Perú: transporte turístico privado" style="display:block;width:240px;height:200px;border:0;border-radius:0 0 0 40px;"></a></td>
-<td valign="middle" style="padding:0 0 0 26px;">
-<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
-<tr><td colspan="2" style="${F}font-size:22px;line-height:26px;font-weight:700;color:#0F2F45;white-space:nowrap;">${esc(d.nombre)}</td></tr>
-<tr><td colspan="2" style="${F}font-size:14px;line-height:20px;color:#245E7E;">${d.cargo ? esc(d.cargo) + ' · ' : ''}Transitur Perú</td></tr>
-<tr><td colspan="2" style="padding:5px 0 7px;"><img src="${BASE}pincelada.png" width="84" height="18" alt="" style="display:block;width:84px;height:18px;border:0;"></td></tr>
-${fila('whatsapp', 'WhatsApp', wa, esc(d.tel))}
-${fila('correo', 'Correo', 'mailto:' + esc(d.correo), esc(d.correo))}
-${fila('web', 'Web', 'https://transitur.pe/', 'transitur.pe')}
-<tr><td colspan="2" style="padding:10px 0 0;${F}font-size:11px;line-height:16px;color:#58646A;white-space:nowrap;">Transitur Perú S.A.C. · RUC 20600322703<br>Transporte turístico autorizado por el MTC</td></tr>
+<td width="256" valign="middle" style="width:256px;padding:0;"><a href="https://transitur.pe/" target="_blank" style="text-decoration:none;"><img src="${BASE}transitur-firma-2.gif" width="256" height="168" alt="Transitur Perú" style="display:block;width:256px;height:168px;border:0;border-radius:0 0 0 34px;"></a></td>
+<td valign="middle" style="padding:0 0 0 30px;">
+<table ${tabla}>
+<tr><td style="${F}font-size:24px;line-height:28px;font-weight:600;letter-spacing:-0.3px;color:#0F2F45;white-space:nowrap;">${esc(d.nombre)}</td></tr>
+${d.cargo ? `<tr><td style="padding:3px 0 0;${F}font-size:14px;line-height:20px;color:#245E7E;white-space:nowrap;">${esc(d.cargo)}</td></tr>` : ''}
+<tr><td style="padding:14px 0 0;font-size:0;line-height:0;"><table ${tabla.replace('collapse;', 'collapse;width:100%;')} width="100%"><tr><td height="1" style="height:1px;font-size:0;line-height:0;background:#BFCBD1;">&nbsp;</td></tr></table></td></tr>
+<tr><td style="padding:14px 0 0;">
+<table ${tabla}>
+${fila('WhatsApp', wa, esc(d.tel))}
+${fila('Correo', 'mailto:' + esc(d.correo), esc(d.correo))}
+${fila('Web', 'https://transitur.pe/', 'transitur.pe')}
+</table>
+</td></tr>
 </table>
 </td>
 </tr>
+<tr><td colspan="2" style="padding:14px 0 0;${F}font-size:11px;line-height:16px;color:#58646A;white-space:nowrap;">Transitur Perú S.A.C. · RUC 20600322703 · Transporte turístico autorizado por el MTC</td></tr>
 </table>`;
   };
 
