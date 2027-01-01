@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://transitur.pe; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Firma de correo · Transitur Perú</title>
+  <link rel="stylesheet" href="firma.css">
+  <script src="firma.js" defer></script>
+</head>
+<body>
+<main>
+  <a href="/es/"><img class="logo" src="/assets/logo.svg" width="206" height="36" alt="Transitur Perú"></a>
+  <h1>Firma de correo</h1>
+  <p class="lead">Copia la firma con el botón y pégala en Gmail. La van se mueve en los correos que recibe tu cliente.</p>
+
+  <section aria-labelledby="t-correo">
+    <h2 id="t-correo">Para el correo</h2>
+    <p>Así se verá al final de tus mensajes.</p>
+    <div class="vista"><div id="firma"></div></div>
+    <div class="acciones">
+      <button type="button" id="copiar">Copiar firma</button>
+      <button type="button" id="codigo" class="alt">Copiar código HTML</button>
+      <span role="status" id="aviso"></span>
+    </div>
+    <form id="datos" autocomplete="off">
+      <label>Nombre<input name="nombre" maxlength="60" value="Fernando Goicochea"></label>
+      <label>Cargo<input name="cargo" maxlength="60" value="Socio"></label>
+      <label>WhatsApp<input name="tel" type="tel" maxlength="24" value="+51 966 461 384"></label>
+      <label>Correo<input name="correo" type="email" maxlength="80" value="reservas@transitur.pe"></label>
+    </form>
+    <p class="nota">Cambia estos datos para armar la firma de otra persona del equipo. No se guardan ni se envían.</p>
+  </section>
+
+  <section aria-labelledby="t-pasos">
+    <h2 id="t-pasos">Cómo ponerla en Gmail</h2>
+    <p>Hazlo desde una computadora.</p>
+    <ol>
+      <li>Haz clic en «Copiar firma».</li>
+      <li>En Gmail, abre el engranaje y entra a «Ver todos los ajustes».</li>
+      <li>En la pestaña «General», baja hasta «Firma» y haz clic en «Crear».</li>
+      <li>Ponle el nombre Transitur y pega la firma con Cmd + V o Ctrl + V.</li>
+      <li>Más abajo, elige Transitur para mensajes nuevos y para respuestas.</li>
+      <li>Baja hasta el final y guarda los cambios.</li>
+    </ol>
+    <p class="nota">Outlook de escritorio puede mostrar la imagen quieta. Por eso el primer cuadro ya es la firma completa.</p>
+  </section>
+
+  <section aria-labelledby="t-wa">
+    <h2 id="t-wa">Para WhatsApp</h2>
+    <p>Los asteriscos ponen el texto en negrita al enviarlo.</p>
+    <div class="chat" id="wa"></div>
+    <div class="acciones">
+      <button type="button" id="copiar-wa">Copiar texto</button>
+      <span role="status" id="aviso-wa"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

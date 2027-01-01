@@ -10,6 +10,7 @@ Sitio público de Transitur Perú SAC en GitHub Pages (dominio `transitur.pe`, D
 | `/tours/paracas-ica-day-trip/` y `/es/tours/full-day-paracas-ica/` | Full Day Paracas–Ica, con la misma plantilla. Sin precios publicados |
 | `/login` | Redirige a `admin.transitur.pe/login` |
 | `/reclamos` | Libro de Reclamaciones virtual (Ley N° 29571). Guarda en el proyecto Supabase de reclamaciones con la clave pública; solo puede insertar mediante la RPC `registrar_reclamacion` |
+| `/firma/` | Firma de correo animada para copiar en Gmail (sin indexar). Los correos enviados cargan sus imágenes desde aquí: no mover ni borrar `firma/*.gif` y `firma/*.png` |
 | cualquier otra | `404.html` con enlaces al inicio, al sistema y al libro |
 
 La landing usa `assets/landing.css` y `assets/landing.js`. El formulario arma un mensaje de WhatsApp en el navegador: no guarda ni envía datos. El país y el prefijo del celular usan la misma lista de `landing.js`; las banderas están en `assets/banderas/` (country-flag-icons, licencia MIT).
